@@ -29,11 +29,9 @@ try {
     // even if there is only one range, as is the case in this example.
     foreach ($range->getUnit()->getRanges() as $rangeValue) {
         $filePieces[] = file_get_contents(
-            $filePath,
-            false,
-            null,
-            $rangeValue->getStart(),
-            $rangeValue->getLength()
+            filename: $filePath,
+            offset: $rangeValue->getStart(),
+            length: $rangeValue->getLength(),
         );
     }
 } catch (NoRangeException $e) {
